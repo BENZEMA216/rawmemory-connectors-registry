@@ -3,7 +3,7 @@
   "name": "Raw Memory Community Connectors Registry",
   "description": "独立维护的 Raw Memory 社区连接器插件目录（Magpie 模式）。在 Raw Memory 客户端「连接器 → 安装插件 → 社区插件目录」粘贴本 JSON 链接即可订阅浏览并一键安装社区插件。",
   "homepage": "https://github.com/BENZEMA216/rawmemory-connectors-registry",
-  "updated_at": "2026-11-30T21:13:48Z",
+  "updated_at": "2026-11-30T22:19:52Z",
   "plugins": [
     {
       "id": "rawmemory-connector-wechat",
@@ -75,7 +75,7 @@
     {
       "id": "rawmemory-connector-lark",
       "name": "飞书 / Lark 工作流连接器",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "BENZEMA216 (Community)",
       "description": "复用本机已授权的官方 lark-cli，只读增量同步飞书日程、分配给我的待办任务与近期编辑云文档元数据；默认严格 local_only，零硬编码凭据。",
       "disclaimer": "本插件为社区维护的独立连接器，仅通过用户自行登录的官方 lark-cli 只读拉取本人可见数据，不存储任何 Token 或密码，与飞书 / ByteDance 无官方关联。",
@@ -91,8 +91,8 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-lark",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.0/rawmemory-connector-lark-v0.1.0.rmplugin",
-      "sha256": "d21341aeb223729d1fa3d0e60825d535f6fde81fa09677ec78fd734fb93c04b5"
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.1/rawmemory-connector-lark-v0.1.1.rmplugin",
+      "sha256": "234406c2ef153bde64f732cf5474955a2072ea3e41e60c26bf4cf4e9cd832b43"
     },
     {
       "id": "rawmemory-connector-mail",
@@ -119,7 +119,7 @@
     {
       "id": "rawmemory-connector-obsidian",
       "name": "Obsidian 笔记连接器",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "BENZEMA216 (Community)",
       "description": "自动发现并增量同步本地 Obsidian Vault Markdown 笔记，解析 YAML Frontmatter、#标签、[[双向链接]] 与 H1 标题，直接激活核心预设的 notes.obsidian 数据源。",
       "disclaimer": "本插件为社区维护的只读本地文件连接器，仅读取用户本机磁盘上的 Markdown 文件，不修改任何 Vault 内容，与 Obsidian 官方无从属关系。",
@@ -135,8 +135,8 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-obsidian",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.0/rawmemory-connector-obsidian-v0.1.0.rmplugin",
-      "sha256": "9dbf2d1f7898c1e38e76c82f989efc453e89156c26b4ebd1a8d27de005f91ddb"
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.1/rawmemory-connector-obsidian-v0.1.1.rmplugin",
+      "sha256": "31fdf55aad157ffb0444de9a5ade5ab4ae5bc6b7e4373620fe79bad4707dd492"
     },
     {
       "id": "rawmemory-connector-things",
