@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "name": "Raw Memory Community Connectors Registry",
+  "description": "独立维护的 Raw Memory 社区连接器插件目录（Magpie 模式）。在 Raw Memory 客户端「连接器 → 安装插件 → 社区插件目录」粘贴本 JSON 链接即可订阅浏览并一键安装社区插件。",
+  "homepage": "https://github.com/BENZEMA216/rawmemory-connectors-registry",
+  "updated_at": "2026-11-30T03:07:00Z",
+  "plugins": [
+    {
+      "id": "rawmemory-connector-wechat",
+      "name": "微信连接器 (社区插件)",
+      "version": "0.4.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "社区维护的 macOS 微信 4.x 伴随连接器：支持聊天（私聊/群聊）、朋友圈动态流、公众号内置长文滚动拼合、收藏与可选视频号/小程序；全部通过 Apple 官方 Vision OCR 与无障碍横幅 API 纯内存运行，零破库、零截图落盘。",
+      "disclaimer": "本插件为独立社区仓库维护的非官方辅助连接器，与腾讯 / 微信无任何官方关联。仅使用 macOS 官方 ScreenCaptureKit / Vision / Accessibility 接口处理用户当前可见内容，请勿用于任何违规用途。",
+      "source_namespace": "wechat",
+      "icon": "chat",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "im_threads",
+        "social_feed",
+        "article_reader",
+        "other_feeds"
+      ],
+      "platforms": [
+        "darwin"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connector-wechat",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connector-wechat/releases/download/v0.4.0/rawmemory-connector-wechat-v0.4.0.rmplugin",
+      "sha256": "9d7860436f5d99f23772b382c257e94fcb8e698e9d8f72bb0040e2160f4b99cd"
+    }
+  ]
+}

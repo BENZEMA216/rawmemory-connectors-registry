@@ -1,0 +1,49 @@
+name: Validate Community Registry
+
+on:
+  pull_request:
+    paths:
+      - "registry.json"
+  push:
+    branches: ["main"]
+    paths:
+      - "registry.json"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry.json schema & checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, urllib.request
+          from pathlib import Path
+
+          data = json.loads(Path("registry.json").read_text(encoding="utf-8"))
+          assert data.get("schema_version") == 1, "schema_version must be 1"
+          plugins = data.get("plugins")
+          assert isinstance(plugins, list) and len(plugins) > 0, "plugins must be a non-empty array"
+
+          seen = set()
+          for p in plugins:
+              pid = str(p.get("id") or "")
+              assert re.match(r"^[a-z0-9][a-z0-9._-]{1,63}$", pid), f"Invalid id: {pid}"
+              assert pid not in seen, f"Duplicate plugin id: {pid}"
+              seen.add(pid)
+              for req in ("name", "version", "author", "description", "disclaimer", "source_namespace", "repository", "download_url", "sha256"):
+                  assert str(p.get(req) or "").strip(), f"{pid}: missing required field '{req}'"
+              sha = str(p["sha256"]).strip().lower()
+              assert re.match(r"^[0-9a-f]{64}$", sha), f"{pid}: invalid sha256 '{sha}'"
+              url = str(p["download_url"]).strip()
+              assert url.startswith("https://") and url.endswith((".rmplugin", ".zip")), f"{pid}: invalid download_url '{url}'"
+              req = urllib.request.Request(url, headers={"User-Agent": "RawMemory-Registry-CI/1.0"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  raw = resp.read()
+              actual = hashlib.sha256(raw).hexdigest()
+              assert actual == sha, f"{pid}: sha256 mismatch (expected {sha}, actual {actual})"
+              print(f"OK: {pid} v{p['version']} ({len(raw)} bytes, sha256 verified)")
+          PY
