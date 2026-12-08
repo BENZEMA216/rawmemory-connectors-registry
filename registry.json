@@ -3,7 +3,7 @@
   "name": "Raw Memory Community Connectors Registry",
   "description": "独立维护的 Raw Memory 社区连接器插件目录（Magpie 模式）。在 Raw Memory 客户端「连接器 → 安装插件 → 社区插件目录」粘贴本 JSON 链接即可订阅浏览并一键安装社区插件。",
   "homepage": "https://github.com/BENZEMA216/rawmemory-connectors-registry",
-  "updated_at": "2026-11-30T22:19:52Z",
+  "updated_at": "2026-12-08T19:13:00Z",
   "plugins": [
     {
       "id": "rawmemory-connector-wechat",
@@ -119,7 +119,7 @@
     {
       "id": "rawmemory-connector-obsidian",
       "name": "Obsidian 笔记连接器",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "BENZEMA216 (Community)",
       "description": "自动发现并增量同步本地 Obsidian Vault Markdown 笔记，解析 YAML Frontmatter、#标签、[[双向链接]] 与 H1 标题，直接激活核心预设的 notes.obsidian 数据源。",
       "disclaimer": "本插件为社区维护的只读本地文件连接器，仅读取用户本机磁盘上的 Markdown 文件，不修改任何 Vault 内容，与 Obsidian 官方无从属关系。",
@@ -135,13 +135,13 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-obsidian",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.1/rawmemory-connector-obsidian-v0.1.1.rmplugin",
-      "sha256": "31fdf55aad157ffb0444de9a5ade5ab4ae5bc6b7e4373620fe79bad4707dd492"
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.2/rawmemory-connector-obsidian-v0.1.2.rmplugin",
+      "sha256": "69b4b7a04f8f10f9362faa685dffe77b73302fb0bc701b7471de56165b271a78"
     },
     {
       "id": "rawmemory-connector-things",
       "name": "Things 3 任务连接器",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "author": "BENZEMA216 (Community)",
       "description": "同步 macOS Things 3 的待办事项、项目、区域与标签（支持官方 AppleScript/JXA 接口、本地 JSON 投放目录与可选只读 SQLite 副本），零写锁冲突。",
       "disclaimer": "本插件为社区维护的只读连接器，仅通过 macOS 官方自动化接口或用户显式配置的只读数据库路径读取任务，不修改 Things 数据，与 Cultured Code 无官方关联。",
@@ -157,8 +157,8 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-things",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.0/rawmemory-connector-things-v0.1.0.rmplugin",
-      "sha256": "ced52624f7f7bdfbd1e79cbf09deb78ab018275835be85de299b9dd60059de68"
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.2/rawmemory-connector-things-v0.1.2.rmplugin",
+      "sha256": "c46a8d5866721c2dd1383995259e310f8fa64a3c92151a12a21fbddc4cb17279"
     }
   ]
 }
