@@ -3,7 +3,7 @@
   "name": "Raw Memory Community Connectors Registry",
   "description": "独立维护的 Raw Memory 社区连接器插件目录（Magpie 模式）。在 Raw Memory 客户端「连接器 → 安装插件 → 社区插件目录」粘贴本 JSON 链接即可订阅浏览并一键安装社区插件。",
   "homepage": "https://github.com/BENZEMA216/rawmemory-connectors-registry",
-  "updated_at": "2026-12-08T19:13:00Z",
+  "updated_at": "2026-12-10T08:16:18Z",
   "plugins": [
     {
       "id": "rawmemory-connector-wechat",
@@ -73,50 +73,6 @@
       "sha256": "0cd17b5cb90246f6e3b10b1692266ed82a6e976ffed9282f86bc5ba8040f3b7b"
     },
     {
-      "id": "rawmemory-connector-lark",
-      "name": "飞书 / Lark 工作流连接器",
-      "version": "0.1.1",
-      "author": "BENZEMA216 (Community)",
-      "description": "复用本机已授权的官方 lark-cli，只读增量同步飞书日程、分配给我的待办任务与近期编辑云文档元数据；默认严格 local_only，零硬编码凭据。",
-      "disclaimer": "本插件为社区维护的独立连接器，仅通过用户自行登录的官方 lark-cli 只读拉取本人可见数据，不存储任何 Token 或密码，与飞书 / ByteDance 无官方关联。",
-      "source_namespace": "im.lark",
-      "icon": "chat",
-      "default_privacy": "local_only",
-      "ui_views": [
-        "raw_stream"
-      ],
-      "platforms": [
-        "darwin",
-        "linux",
-        "win32"
-      ],
-      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-lark",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.1/rawmemory-connector-lark-v0.1.1.rmplugin",
-      "sha256": "234406c2ef153bde64f732cf5474955a2072ea3e41e60c26bf4cf4e9cd832b43"
-    },
-    {
-      "id": "rawmemory-connector-mail",
-      "name": "本地邮件归档连接器 (.eml / .mbox / Apple Mail)",
-      "version": "0.1.0",
-      "author": "BENZEMA216 (Community)",
-      "description": "严格 Fail-Closed (local_only) 邮件连接器：解析本地 .eml/.mbox 邮件归档与可选 Apple Mail (.emlx)，自动剥离 DKIM/Received 鉴权路由头，直接激活核心预设的 email.local 数据源。",
-      "disclaimer": "本插件为社区维护的只读本地邮件解析连接器，所有邮件默认强制 local_only 不出本机、不会自动暴露给外部 AI Agent；不会上传或修改原始邮件文件。",
-      "source_namespace": "email.local",
-      "icon": "mail",
-      "default_privacy": "local_only",
-      "ui_views": [
-        "raw_stream"
-      ],
-      "platforms": [
-        "darwin",
-        "linux",
-        "win32"
-      ],
-      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-mail",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.0/rawmemory-connector-mail-v0.1.0.rmplugin",
-      "sha256": "4c723e1043ac92a8962cb671e01449ee1650bd0f5bd677a0332b2a5c0afffecf"
-    },
-    {
       "id": "rawmemory-connector-obsidian",
       "name": "Obsidian 笔记连接器",
       "version": "0.1.2",
@@ -137,28 +93,6 @@
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-obsidian",
       "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.2/rawmemory-connector-obsidian-v0.1.2.rmplugin",
       "sha256": "69b4b7a04f8f10f9362faa685dffe77b73302fb0bc701b7471de56165b271a78"
-    },
-    {
-      "id": "rawmemory-connector-things",
-      "name": "Things 3 任务连接器",
-      "version": "0.1.2",
-      "author": "BENZEMA216 (Community)",
-      "description": "同步 macOS Things 3 的待办事项、项目、区域与标签（支持官方 AppleScript/JXA 接口、本地 JSON 投放目录与可选只读 SQLite 副本），零写锁冲突。",
-      "disclaimer": "本插件为社区维护的只读连接器，仅通过 macOS 官方自动化接口或用户显式配置的只读数据库路径读取任务，不修改 Things 数据，与 Cultured Code 无官方关联。",
-      "source_namespace": "tasks.things",
-      "icon": "tasks",
-      "default_privacy": "shareable",
-      "ui_views": [
-        "raw_stream"
-      ],
-      "platforms": [
-        "darwin",
-        "linux",
-        "win32"
-      ],
-      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-things",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.1.2/rawmemory-connector-things-v0.1.2.rmplugin",
-      "sha256": "c46a8d5866721c2dd1383995259e310f8fa64a3c92151a12a21fbddc4cb17279"
     }
   ]
 }
