@@ -4,10 +4,14 @@ on:
   pull_request:
     paths:
       - "registry.json"
+      - "scripts/**"
+      - ".github/workflows/validate-registry.yml"
   push:
     branches: ["main"]
     paths:
       - "registry.json"
+      - "scripts/**"
+      - ".github/workflows/validate-registry.yml"
 
 jobs:
   validate:
@@ -17,6 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test offline candidate preparation
+        run: python3 -m unittest discover -s scripts -v
       - name: Validate registry.json schema & checksums
         run: |
           python3 - <<'PY'

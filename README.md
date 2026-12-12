@@ -30,3 +30,17 @@ https://raw.githubusercontent.com/BENZEMA216/rawmemory-connectors-registry/main/
    - 必填 `disclaimer`（社区免责声明）与 64 位小写 `sha256`；
    - `download_url` 指向可访问的 `.rmplugin` / `.zip` 包且哈希匹配。
 5. 合并后，所有订阅本目录的 Raw Memory 用户即可立即发现并安装你的插件。
+
+## 离线候选目录与发布核对
+
+在相邻目录保留连接器构建产物和各自的索引，执行以下命令。脚本会读取当前目录，校验版本递增、来源、清单、压缩包成员和 SHA-256。未参与升级的条目保持原样。脚本拒绝覆盖已发布目录。
+
+```bash
+python3 -m unittest discover -s scripts -v
+python3 scripts/prepare_catalog.py \
+  ../rawmemory-connectors/dist/registry-entries.json \
+  ../rawmemory-connector-wechat/dist/registry-entry.json \
+  --output ../registry.candidate.json
+```
+
+候选目录中的下载地址指向计划发布的版本。仅在每项 Release 实际可下载、下载字节的 SHA-256 与候选记录相符、客户端安装验证通过后，才将对应条目提交至 `registry.json`。不要在官网或客户端订阅未发布的候选目录。
