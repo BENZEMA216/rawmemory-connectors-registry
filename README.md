@@ -1,6 +1,33 @@
-# Raw Memory Community Connectors Registry
+<p align="center">
+  <a href="https://github.com/BENZEMA216/rawmemory-connectors-registry">
+    <img src="assets/rawmemory-connectors-registry-banner.png" alt="Raw Memory Community Connectors Registry" width="100%" />
+  </a>
+</p>
 
-> **独立社区声明**：本仓库是由社区独立维护的 [Raw Memory](https://github.com/rawmemory/context-instrumentality-project) 连接器插件索引目录（参考 Magpie / Obsidian 社区插件模式），**与 Raw Memory 主项目仓库物理隔离，亦与清单中任何第三方软件厂商无官方关联**。所有插件由各自独立作者托管并在用户本机按需安装运行。
+<h1 align="center">Raw Memory Community Connectors Registry</h1>
+
+<p align="center">
+  <strong>One-click subscribable <code>registry.json</code> catalog for Raw Memory Connector Plugin Protocol v1.</strong><br />
+  社区独立维护的 Raw Memory 插件索引目录，与主项目物理隔离，PR 自动执行 Schema 与 SHA-256 校验。
+</p>
+
+<p align="center">
+  <a href="https://github.com/BENZEMA216/rawmemory-connectors-registry/actions/workflows/validate-registry.yml"><img src="https://github.com/BENZEMA216/rawmemory-connectors-registry/actions/workflows/validate-registry.yml/badge.svg" alt="Validate Registry CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen.svg" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/protocol-v1%20%C2%B7%20SHA--256-f59e0b.svg" alt="Protocol v1" />
+  <img src="https://img.shields.io/badge/ecosystem-Independent%20Community-f59e0b.svg" alt="Independent Community" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/rawmemory">Raw Memory 组织</a> ·
+  <a href="https://github.com/rawmemory/raw-memory">Raw Memory 主仓</a> ·
+  <a href="https://github.com/BENZEMA216/rawmemory-connectors">社区连接器源码</a> ·
+  <a href="registry.json">registry.json</a>
+</p>
+
+---
+
+> **独立社区声明**：本仓库是由社区独立维护的 [Raw Memory](https://github.com/rawmemory/raw-memory) 连接器插件索引目录（参考 Magpie / Obsidian 社区插件模式），**与 Raw Memory 主项目仓库物理隔离，亦与清单中任何第三方软件厂商无官方关联**。所有插件由各自独立作者托管并在用户本机按需安装运行。
 
 ---
 
@@ -44,3 +71,13 @@ python3 scripts/prepare_catalog.py \
 ```
 
 候选目录中的下载地址指向计划发布的版本。仅在每项 Release 实际可下载、下载字节的 SHA-256 与候选记录相符、客户端安装验证通过后，才将对应条目提交至 `registry.json`。不要在官网或客户端订阅未发布的候选目录。
+
+---
+
+## 生态边界与关联仓库 / Ecosystem Links
+
+| 仓库 | 边界定位 | 说明 |
+| :--- | :---: | :--- |
+| **[rawmemory/raw-memory](https://github.com/rawmemory/raw-memory)** | 官方核心 | 本地优先个人记忆引擎、`Raw Memory.app` 与 `.rmplugin` 插件协议 |
+| **[BENZEMA216/rawmemory-connectors-registry](https://github.com/BENZEMA216/rawmemory-connectors-registry)** | 独立社区目录 | 可一键订阅的 `registry.json` 插件索引与 SHA-256 校验 *（当前仓库）* |
+| **[BENZEMA216/rawmemory-connectors](https://github.com/BENZEMA216/rawmemory-connectors)** | 独立社区插件 | Obsidian / GitHub / Apple Calendar 开源连接器合集与 Conformance CI |
