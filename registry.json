@@ -3,12 +3,12 @@
   "name": "Raw Memory Community Connectors Registry",
   "description": "独立维护的 Raw Memory 社区连接器插件目录（Magpie 模式）。在 Raw Memory 客户端「连接器 → 安装插件 → 社区插件目录」粘贴本 JSON 链接即可订阅浏览并一键安装社区插件。",
   "homepage": "https://github.com/BENZEMA216/rawmemory-connectors-registry",
-  "updated_at": "2026-12-14T07:35:13Z",
+  "updated_at": "2026-12-25T17:04:39Z",
   "plugins": [
     {
       "id": "rawmemory-connector-wechat",
       "name": "微信连接器 (社区插件)",
-      "version": "0.4.3",
+      "version": "0.4.6",
       "author": "BENZEMA216 (Community)",
       "description": "社区维护的 macOS 微信 4.x 伴随连接器：支持聊天（私聊/群聊）、朋友圈动态流、公众号内置长文滚动拼合、收藏与可选视频号/小程序；全部通过 Apple 官方 Vision OCR 与无障碍横幅 API 纯内存运行，零破库、零截图落盘。",
       "disclaimer": "本插件为独立社区仓库维护的非官方辅助连接器，与腾讯 / 微信无任何官方关联。仅使用 macOS 官方 ScreenCaptureKit / Vision / Accessibility 接口处理用户当前可见内容，请勿用于任何违规用途。",
@@ -25,8 +25,8 @@
         "darwin"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connector-wechat",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connector-wechat/releases/download/v0.4.3/rawmemory-connector-wechat-v0.4.3.rmplugin",
-      "sha256": "fd04aaeac60e4da83a19c8e4453f7fc84cdd64bdf8a4e6a2bbf654399bcda22b",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connector-wechat/releases/download/v0.4.6/rawmemory-connector-wechat-v0.4.6.rmplugin",
+      "sha256": "20f89ee4570ca25d76a20ec03d884bb4be4443cbaa379b7da3ca176143c3eba4",
       "consumption_mode": "narrative",
       "schema_version": 2,
       "max_body_chars": 32768,
@@ -35,10 +35,10 @@
     {
       "id": "rawmemory-connector-apple-calendar",
       "name": "Apple 日历与提醒事项连接器",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "BENZEMA216 (Community)",
-      "description": "支持跨平台标准 .ics 日历文件目录与 macOS 原生 Calendar / Reminders（通过安全超时 JXA 自动化接口），直接激活核心预设的 calendar.local 数据源。",
-      "disclaimer": "本插件为社区维护的只读日历连接器，仅解析用户指定的 .ics 文件或经 macOS Automation 授权后的本地日历日程，不修改或删除任何日历项。",
+      "description": "支持跨平台标准 .ics 日历文件目录（含复杂 RRULE 序数周/BYSETPOS 展开）与 macOS 原生 EventKit / Calendar / Reminders（零阻塞权限探测 + 批量属性读取 + 公共节假日降噪），直接激活核心预设的 calendar.local 数据源。",
+      "disclaimer": "本插件为社区维护的只读日历连接器，仅解析用户指定的 .ics 文件或经 macOS EventKit / Automation 授权后的本地日历与提醒事项，绝不弹出阻塞式权限弹窗，不修改或删除任何日历项。",
       "source_namespace": "calendar.local",
       "icon": "calendar",
       "default_privacy": "shareable",
@@ -51,8 +51,8 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-apple-calendar",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.2.0/rawmemory-connector-apple-calendar-v0.2.0.rmplugin",
-      "sha256": "668f6ee7e2b8255450f72baa278f5b7618d1e8974e25e5af05a725eb06b01fa3",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-apple-calendar-v0.3.0.rmplugin",
+      "sha256": "ef9318c5cda7746d05236750f19d172c72d13db147d5bef1237e295a81da2819",
       "consumption_mode": "live_state",
       "schema_version": 2,
       "max_body_chars": 120000,
@@ -62,9 +62,9 @@
     {
       "id": "rawmemory-connector-github",
       "name": "GitHub 开发活动连接器",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "BENZEMA216 (Community)",
-      "description": "复用本机已登录的官方 gh CLI，只读同步本人参与的 Pull Requests、Issues 与 Starred 仓库到 dev.github，零硬编码 Token。",
+      "description": "复用本机已登录的官方 gh CLI，只读同步 Pull Requests（含 Draft/Merged 生命周期）、Issues、近期 Commits、Workflow/CI Runs、Releases 与 Starred 仓库到 dev.github，零硬编码 Token。",
       "disclaimer": "本插件为社区维护的只读连接器，仅通过用户自行登录的官方 GitHub CLI (`gh`) 读取公开与用户已授权数据，不保存任何 PAT 或密钥，与 GitHub Inc. 无官方关联。",
       "source_namespace": "dev.github",
       "icon": "code",
@@ -78,8 +78,8 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-github",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.2.0/rawmemory-connector-github-v0.2.0.rmplugin",
-      "sha256": "3b25a67ed2cf56d6e2806e31c038c2b2746d0f935988f9011c07cf770df16dce",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-github-v0.3.0.rmplugin",
+      "sha256": "114d4e2ee14a354c9b4c0ba3878e47f636b6352c5dfe23d58bb9a35dbb803777",
       "consumption_mode": "hybrid",
       "schema_version": 2,
       "max_body_chars": 120000,
@@ -89,7 +89,7 @@
     {
       "id": "rawmemory-connector-obsidian",
       "name": "Obsidian 笔记连接器",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "BENZEMA216 (Community)",
       "description": "自动发现并增量同步本地 Obsidian Vault Markdown 笔记，解析 YAML Frontmatter、#标签、[[双向链接]] 与 H1 标题，直接激活核心预设的 notes.obsidian 数据源。",
       "disclaimer": "本插件为社区维护的只读本地文件连接器，仅读取用户本机磁盘上的 Markdown 文件，不修改任何 Vault 内容，与 Obsidian 官方无从属关系。",
@@ -105,12 +105,280 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-obsidian",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.2.0/rawmemory-connector-obsidian-v0.2.0.rmplugin",
-      "sha256": "f8436de764af4e272b71ffbd9c99914d83f2ed8e49a98d1e0b2d71c714a7328c",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-obsidian-v0.3.0.rmplugin",
+      "sha256": "a9114a8faf4deb22395819de9b72a81223b033d5cf5e1c526887787c741e4a6f",
       "consumption_mode": "narrative",
       "schema_version": 2,
       "max_body_chars": 120000,
       "rate_cap_per_sync": 2000
+    },
+    {
+      "id": "rawmemory-connector-filesystem",
+      "name": "本地工作成果文件连接器",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "只读增量追踪用户显式配置的本地文档、报告、PDF、设计稿与导出物目录，记录 SHA-256 版本哈希、创建/修改/重命名/导出变化、项目归属与信号强弱（downloaded/draft/edited/exported/published）。",
+      "disclaimer": "本插件为社区维护的只读本地文件连接器，仅扫描用户显式配置的 watch_paths，默认 local_only 隐私策略，严格拒绝符号链接越界、系统目录与密钥凭据文件，不修改磁盘内容。",
+      "source_namespace": "files.local",
+      "icon": "doc",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-filesystem",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-filesystem-v0.3.0.rmplugin",
+      "sha256": "3e31658fc35c14d1270c4daf5dd059e7ca505bdc6019561e463d0ee463ddc6e9",
+      "consumption_mode": "narrative",
+      "schema_version": 2,
+      "max_body_chars": 65536,
+      "rate_cap_per_sync": 500
+    },
+    {
+      "id": "rawmemory-connector-git-local",
+      "name": "本地 Git 仓库与工作树连接器",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "使用只读无锁 git 命令（--no-optional-locks）扫描用户显式授权的本地 Git 仓库，同步分支/Worktree 脏状态、未推送提交、近期 Commit Diffstat、本地 Tag 及可选 Orca 工作区-工单映射到 dev.git。",
+      "disclaimer": "本插件为社区维护的只读本地连接器，仅扫描用户在配置中显式指定的本地 Git 目录，使用 `git --no-optional-locks` 避免影响开发中的仓库锁状态，绝不修改任何代码、分支或凭据。",
+      "source_namespace": "dev.git",
+      "icon": "code",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-git-local",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-git-local-v0.3.0.rmplugin",
+      "sha256": "25447250fa86b1ef89f9f30646e375ffba6ca6e3ed5aaad317b7d3fbab414d4f",
+      "consumption_mode": "hybrid",
+      "schema_version": 2,
+      "max_body_chars": 120000,
+      "rate_cap_per_sync": 500,
+      "default_ttl_hours": 168
+    },
+    {
+      "id": "rawmemory-connector-lark-calendar",
+      "name": "飞书日历与任务连接器",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "基于官方 lark-cli 只读拉取飞书日历日程（含重复实例展开、时区、全天日程、参会 RSVP accepted/declined、改期与取消状态同步）及飞书任务（截止期、里程碑、完成与取消状态迁移），严格遵循 v2 live_state 契约，默认 local_only。",
+      "disclaimer": "本插件为社区维护的独立只读连接器，仅通过用户自行授权登录的官方 lark-cli 读取本人可见的飞书日历与任务，不存储任何 Token 或密码，默认严格 local_only，与飞书 / ByteDance 无官方关联。",
+      "source_namespace": "calendar.lark",
+      "icon": "calendar",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-lark-calendar",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-lark-calendar-v0.3.0.rmplugin",
+      "sha256": "6f3c5a311e326786ee5cfd9ef85934946025ae2189cf721c67d6180e999e08f7",
+      "consumption_mode": "live_state",
+      "schema_version": 2,
+      "max_body_chars": 65536,
+      "rate_cap_per_sync": 2000,
+      "default_ttl_hours": 336
+    },
+    {
+      "id": "rawmemory-connector-lark-docs",
+      "name": "飞书云文档与 Wiki 连接器 (v2)",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "通过官方本地 lark-cli 只读增量同步近期编辑、批注、访问的飞书云文档（Docx/Doc/Bitable/Sheet）与 Wiki 知识库节点及 Markdown 正文，自动区分信号强弱（浏览/批注/编辑/知识库发布）并建立跨源文档锚点。",
+      "disclaimer": "本插件为独立社区连接器，仅在用户主动授权官方 lark-cli 后以只读方式拉取云文档与 Wiki 内容，默认 local_only 隐私策略，绝不修改云端文档或窃取登录态，与飞书/Lark 官方无从属关系。",
+      "source_namespace": "docs.lark",
+      "icon": "doc",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-lark-docs",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-lark-docs-v0.3.0.rmplugin",
+      "sha256": "9acc86790a86f4441850aa51b6d64c32f45fd77c3f19319f95afe73ff61cd78d",
+      "consumption_mode": "narrative",
+      "schema_version": 2,
+      "max_body_chars": 120000,
+      "rate_cap_per_sync": 500
+    },
+    {
+      "id": "rawmemory-connector-lark-im",
+      "name": "飞书 / Lark 即时通讯连接器 (IM)",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "独立 v2 Context Contract 飞书 IM 连接器：复用本机已授权的官方 lark-cli im，只读增量拉取私聊（P2P）与群聊消息、引用/回复线程、发送者身份、撤回与编辑状态以及附件元数据，默认严格 local_only 并支持会话级白名单治理。",
+      "disclaimer": "本插件为社区维护的独立只读连接器，仅通过用户自行登录的官方 lark-cli 拉取本人可见 IM 消息，默认强制 local_only 不出本机、零硬编码凭据、不下载或存储附件二进制内容，与飞书 / ByteDance 无官方关联。",
+      "source_namespace": "im.lark",
+      "icon": "chat",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "im_threads",
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-lark-im",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-lark-im-v0.3.0.rmplugin",
+      "sha256": "876c98f0f54684f5d0ec63d64bf964a29dbc640a4afafeea324fe61ee18da76c",
+      "consumption_mode": "hybrid",
+      "schema_version": 2,
+      "max_body_chars": 32768,
+      "rate_cap_per_sync": 500,
+      "default_ttl_hours": 336
+    },
+    {
+      "id": "rawmemory-connector-lark-meetings",
+      "name": "飞书视频会议与妙记连接器",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "复用本机已授权的官方 lark-cli（vc / note / minutes / docs），只读增量同步已结束飞书视频会议元数据、参会人快照、智能纪要、待办、章节、关联文档与逐字稿；严格默认 local_only，零硬编码凭据。",
+      "disclaimer": "本插件为社区维护的独立只读会议连接器，仅通过用户自行登录的官方 lark-cli 读取本人可见的历史会议与妙记产物，不修改或删除任何会议内容，不存储任何 Token 或密码，与飞书 / ByteDance 无官方关联。",
+      "source_namespace": "meetings.lark",
+      "icon": "calendar",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-lark-meetings",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-lark-meetings-v0.3.0.rmplugin",
+      "sha256": "c1bebefac44eb54d58e0934f1d8301c9f7b338c97eb7a4f5832721db065a2452",
+      "consumption_mode": "narrative",
+      "schema_version": 2,
+      "max_body_chars": 120000,
+      "rate_cap_per_sync": 500
+    },
+    {
+      "id": "rawmemory-connector-linear",
+      "name": "Linear 工单与项目连接器",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "复用本机已授权的 Linear CLI（或 Orca Linear / 本地 JSON 导出），只读增量同步 Issues、Projects 与 Milestones 状态流转到 dev.linear，保留工单编号（如 ENG-101）作为稳定 source_id 与跨源锚点，零硬编码 Token。",
+      "disclaimer": "本插件为社区维护的只读连接器，仅通过用户自行授权的本地 Linear CLI、Orca CLI、显式环境变量或用户手动导出的 JSON 快照读取项目与工单状态，不保存任何 API Key 或凭据，与 Linear Orbit, Inc. 无官方关联。",
+      "source_namespace": "dev.linear",
+      "icon": "tasks",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-linear",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-linear-v0.3.0.rmplugin",
+      "sha256": "175206fb21df9b2673cac80609cdf9f2c1e06ccf041fa71956cbf2fdfd2890ed",
+      "consumption_mode": "hybrid",
+      "schema_version": 2,
+      "max_body_chars": 120000,
+      "rate_cap_per_sync": 500,
+      "default_ttl_hours": 336
+    },
+    {
+      "id": "rawmemory-connector-mail",
+      "name": "邮件连接器 (.eml / .mbox / Apple Mail / Gmail & 飞书邮箱 CLI)",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "v2 Context Contract 严格 Fail-Closed (local_only) 邮件连接器：支持本地 .eml/.mbox、可选 Apple Mail (.emlx) 以及本机已授权的官方 Gmail CLI / lark-cli mail 只读同步；补齐 RFC 5322 线程归并、收发方向、已回复/待回复状态、截止期线索与附件元数据，自动剥离 DKIM/Received 鉴权路由头。",
+      "disclaimer": "本插件为社区维护的只读邮件连接器，所有邮件默认强制 local_only 不出本机、不会自动暴露给外部 AI Agent；零硬编码凭据，绝不发送、修改或删除邮件，也不存储附件二进制内容。",
+      "source_namespace": "email.local",
+      "icon": "mail",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-mail",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-mail-v0.3.0.rmplugin",
+      "sha256": "ec950c8930386e04e0ab764f7a3c37228b39843b0fb6ed8246144dfc715885ab",
+      "consumption_mode": "hybrid",
+      "schema_version": 2,
+      "max_body_chars": 32768,
+      "rate_cap_per_sync": 500,
+      "default_ttl_hours": 336
+    },
+    {
+      "id": "rawmemory-connector-releases",
+      "name": "部署与发布状态连接器",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "聚合 GitHub Deployments、Vercel 部署、App Store Connect / TestFlight 审核状态与本地发布清单到 dev.releases，清晰区分开发中、待审核、已部署与线上可用状态，零硬编码密钥。",
+      "disclaimer": "本插件为社区维护的只读连接器，仅通过本机已登录的官方 CLI（gh / vercel / asc）或用户本地发布清单 JSON 读取部署与审核状态，不保存任何 API Token 或签名私钥。",
+      "source_namespace": "dev.releases",
+      "icon": "code",
+      "default_privacy": "local_only",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-releases",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-releases-v0.3.0.rmplugin",
+      "sha256": "352d9b233774e05ea8d95ebdb1635dd4f6068c6818aa4006db39f8b4e22c8c5f",
+      "consumption_mode": "hybrid",
+      "schema_version": 2,
+      "max_body_chars": 120000,
+      "rate_cap_per_sync": 500,
+      "default_ttl_hours": 336
+    },
+    {
+      "id": "rawmemory-connector-things",
+      "name": "Things 3 任务连接器",
+      "version": "0.3.0",
+      "author": "BENZEMA216 (Community)",
+      "description": "同步 macOS Things 3 的待办事项、计划日期（When）、截止日期（Deadline）、项目、区域、标签以及改期/完成/取消状态迁移（支持官方 JXA、本地 JSON 投放目录与可选只读 SQLite 副本），符合 v2 hybrid 上下文契约。",
+      "disclaimer": "本插件为社区维护的只读连接器，仅通过 macOS 官方自动化接口或用户显式配置的只读数据库路径读取任务，不修改 Things 数据，与 Cultured Code 无官方关联。",
+      "source_namespace": "tasks.things",
+      "icon": "tasks",
+      "default_privacy": "shareable",
+      "ui_views": [
+        "raw_stream"
+      ],
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-things",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.0/rawmemory-connector-things-v0.3.0.rmplugin",
+      "sha256": "e1209e80d71c64a58626d37c9341f13a49cb3d5fd223ce965fc75f3cf7a6acb1",
+      "consumption_mode": "hybrid",
+      "schema_version": 2,
+      "max_body_chars": 65536,
+      "rate_cap_per_sync": 2000,
+      "default_ttl_hours": 336
     }
   ]
 }
