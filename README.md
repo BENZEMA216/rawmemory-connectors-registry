@@ -60,17 +60,27 @@ https://raw.githubusercontent.com/BENZEMA216/rawmemory-connectors-registry/main/
 
 ## 离线候选目录与发布核对
 
-在相邻目录保留连接器构建产物和各自的索引，执行以下命令。脚本会读取当前目录，校验版本递增、来源、清单、压缩包成员和 SHA-256。未参与升级的条目保持原样。脚本拒绝覆盖已发布目录。
+在相邻目录保留连接器构建产物和各自的索引，执行以下命令。脚本会读取当前目录，校验版本递增、来源、清单、压缩包成员、唯一 `source_namespace`（防冲突）和 SHA-256。未参与升级的条目保持原样。脚本拒绝覆盖已发布目录。
 
 ```bash
+# 1. 运行离线校验与单元测试
 python3 -m unittest discover -s scripts -v
-python3 scripts/prepare_catalog.py \
+python3 scripts/validate_registry.py --catalog registry.json
+
+# 2. 生成包含新增 v2 连接器（如 v0.3.0 13 插件 + WeChat v0.4.6）的离线候选目录
+python3 scripts/prepare_catalog.py --allow-new \
   ../rawmemory-connectors/dist/registry-entries.json \
   ../rawmemory-connector-wechat/dist/registry-entry.json \
   --output ../registry.candidate.json
+
+# 3. 离线校验候选目录 Schema / 命名空间唯一性 / v2 契约
+python3 scripts/validate_registry.py --catalog ../registry.candidate.json
+
+# 4. 在 GitHub Release 标签与 .rmplugin 资产全部上传后，在线校验所有 HTTPS 下载链接与 SHA-256
+python3 scripts/validate_registry.py --catalog ../registry.candidate.json --verify-remote
 ```
 
-候选目录中的下载地址指向计划发布的版本。仅在每项 Release 实际可下载、下载字节的 SHA-256 与候选记录相符、客户端安装验证通过后，才将对应条目提交至 `registry.json`。不要在官网或客户端订阅未发布的候选目录。
+候选目录中的下载地址指向计划发布的版本（例如 `BENZEMA216/rawmemory-connectors` `v0.3.0` 与 `BENZEMA216/rawmemory-connector-wechat` `v0.4.6`）。仅在每项 GitHub Release 实际创建并可下载、`--verify-remote` 全量 SHA-256 核验通过且客户端安装验证通过后，才将候选目录提升至 `registry.json`。不要提交指向未发布标签的 404 链接或占位校验和，也不要在官网或客户端订阅未发布的候选目录。
 
 ---
 
