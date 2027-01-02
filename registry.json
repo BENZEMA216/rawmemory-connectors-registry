@@ -3,7 +3,7 @@
   "name": "Raw Memory Community Connectors Registry",
   "description": "独立维护的 Raw Memory 社区连接器插件目录（Magpie 模式）。在 Raw Memory 客户端「连接器 → 安装插件 → 社区插件目录」粘贴本 JSON 链接即可订阅浏览并一键安装社区插件。",
   "homepage": "https://github.com/BENZEMA216/rawmemory-connectors-registry",
-  "updated_at": "2027-01-02T14:31:48Z",
+  "updated_at": "2027-01-02T15:47:40Z",
   "plugins": [
     {
       "id": "rawmemory-connector-wechat",
@@ -35,7 +35,7 @@
     {
       "id": "rawmemory-connector-apple-calendar",
       "name": "Apple 日历与提醒事项连接器",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "author": "BENZEMA216 (Community)",
       "description": "支持跨平台标准 .ics 日历文件目录（含复杂 RRULE 序数周/BYSETPOS 展开）与 macOS 原生 EventKit / Calendar / Reminders（零阻塞权限探测 + 批量属性读取 + 公共节假日降噪），直接激活核心预设的 calendar.local 数据源。",
       "disclaimer": "本插件为社区维护的只读日历连接器，仅解析用户指定的 .ics 文件或经 macOS EventKit / Automation 授权后的本地日历与提醒事项，绝不弹出阻塞式权限弹窗，不修改或删除任何日历项。",
@@ -51,8 +51,8 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-apple-calendar",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.3/rawmemory-connector-apple-calendar-v0.3.3.rmplugin",
-      "sha256": "6f170bab8e2903f2f194d83424776d4c28535d463343d08f8d81ee5149443f31",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.4/rawmemory-connector-apple-calendar-v0.3.4.rmplugin",
+      "sha256": "2a61dc62afe6e4b9f6ad9d2462f67be9803eca22b5517968e35b28e54086fa22",
       "consumption_mode": "live_state",
       "schema_version": 2,
       "max_body_chars": 120000,
@@ -62,10 +62,10 @@
     {
       "id": "rawmemory-connector-github",
       "name": "GitHub 开发活动连接器",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "author": "BENZEMA216 (Community)",
       "description": "复用本机已登录的官方 gh CLI，只读同步 Pull Requests（含 Draft/Merged 生命周期）、Issues、近期 Commits、Workflow/CI Runs、Releases 与 Starred 仓库到 dev.github，零硬编码 Token。",
-      "disclaimer": "本插件为社区维护的只读连接器，仅通过用户自行登录的官方 GitHub CLI (`gh`) 读取公开与用户已授权数据，不保存任何 PAT 或密钥，与 GitHub Inc. 无官方关联。",
+      "disclaimer": "本插件为社区维护的只读连接器，仅通过用户自行登录的官方 GitHub CLI (`gh`) 读取公开与用户已授权数据，不保存任何 PAT 或密钥，与 GitHub Inc. 无官方关联。另选的提交历史仓库包括该仓库默认分支全体作者近 30 天的提交。",
       "source_namespace": "dev.github",
       "icon": "code",
       "default_privacy": "shareable",
@@ -78,8 +78,8 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-github",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.3/rawmemory-connector-github-v0.3.3.rmplugin",
-      "sha256": "1ac3018011db5cf3c3763f3461c38fd34fa1d6572ff87a3ff30a774f2a532e8b",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.4/rawmemory-connector-github-v0.3.4.rmplugin",
+      "sha256": "1a2e69942639a53cbaa33779cbe80c5e07eaec0c94008b35d6f2395b55d6f18d",
       "consumption_mode": "hybrid",
       "schema_version": 2,
       "max_body_chars": 120000,
@@ -89,10 +89,10 @@
     {
       "id": "rawmemory-connector-obsidian",
       "name": "Obsidian 笔记连接器",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "author": "BENZEMA216 (Community)",
       "description": "自动发现并增量同步本地 Obsidian Vault Markdown 笔记，解析 YAML Frontmatter、#标签、[[双向链接]] 与 H1 标题，直接激活核心预设的 notes.obsidian 数据源。",
-      "disclaimer": "本插件为社区维护的只读本地文件连接器，仅读取用户本机磁盘上的 Markdown 文件，不修改任何 Vault 内容，与 Obsidian 官方无从属关系。",
+      "disclaimer": "本插件为社区维护的只读本地文件连接器，仅读取用户本机磁盘上的 Markdown 文件，不修改任何 Vault 内容，与 Obsidian 官方无从属关系。仅在额外指定的库中，按需请求 macOS 下载 Markdown 占位文件。",
       "source_namespace": "notes.obsidian",
       "icon": "doc",
       "default_privacy": "shareable",
@@ -105,11 +105,11 @@
         "win32"
       ],
       "repository": "https://github.com/BENZEMA216/rawmemory-connectors/tree/main/plugins/rawmemory-connector-obsidian",
-      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.3/rawmemory-connector-obsidian-v0.3.3.rmplugin",
-      "sha256": "e86af247b0254a35c10aaa075848f280acc7a36b43c903bb3bbbc176e0f7929c",
+      "download_url": "https://github.com/BENZEMA216/rawmemory-connectors/releases/download/v0.3.4/rawmemory-connector-obsidian-v0.3.4.rmplugin",
+      "sha256": "f719afaf3052c240399c76886a1c39133d2660d1c07194fc774a96f823c4129c",
       "consumption_mode": "narrative",
       "schema_version": 2,
-      "max_body_chars": 120000,
+      "max_body_chars": 2097152,
       "rate_cap_per_sync": 2000
     },
     {

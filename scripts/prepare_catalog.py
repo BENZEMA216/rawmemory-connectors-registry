@@ -123,7 +123,7 @@ def _validate_archive_and_manifest(pid, version, entry, directory):
         f"{pid}: conflicts with active core namespace '{manifest['source_namespace']}'",
     )
     require(manifest["consumption_mode"] in ALLOWED_MODES, f"{pid}: invalid mode")
-    for key, low, high in (("max_body_chars", 512, 262144), ("rate_cap_per_sync", 10, 10000)):
+    for key, low, high in (("max_body_chars", 512, 2 * 1024 * 1024), ("rate_cap_per_sync", 10, 10000)):
         value = manifest[key]
         require(type(value) is int and low <= value <= high, f"{pid}: bad {key}")
     if manifest["consumption_mode"] != "narrative":

@@ -80,7 +80,7 @@ def validate_catalog(data: Dict[str, Any], *, verify_remote: bool = False, timeo
             mode = str(p.get("consumption_mode") or "").strip()
             if mode not in ALLOWED_MODES:
                 raise ValueError(f"{pid}: invalid consumption_mode '{mode}'")
-            for key, low, high in (("max_body_chars", 512, 262144), ("rate_cap_per_sync", 10, 10000)):
+            for key, low, high in (("max_body_chars", 512, 2 * 1024 * 1024), ("rate_cap_per_sync", 10, 10000)):
                 value = p.get(key)
                 if type(value) is not int or not low <= value <= high:
                     raise ValueError(f"{pid}: invalid {key} '{value}'")

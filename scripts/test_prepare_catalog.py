@@ -113,6 +113,31 @@ class RegistryTests(unittest.TestCase):
                 prepare([self.index], self.output, live=self.live)
             self.assertFalse(self.output.exists())
 
+    def test_long_note_limits_match_the_v2_host_and_sdk(self):
+        for size in (512, 262145, 2097152):
+            with self.subTest(size=size):
+                manifest = dict(self.descriptor, max_body_chars=size)
+                self.write_archive(manifest=manifest)
+                entry = dict(self.entry, max_body_chars=size,
+                             sha256=hashlib.sha256(self.archive.read_bytes()).hexdigest())
+                self.index.write_text(json.dumps(entry))
+                self.assertEqual(len(validate_catalog({"schema_version": 1, "plugins": [entry]})), 1)
+                changed = prepare([self.index], self.output, live=self.live)
+                self.assertEqual(changed["fixture"]["max_body_chars"], size)
+
+    def test_body_limits_reject_invalid_manifest_and_catalog_values(self):
+        for size in (511, 2097153, 2097152.0, "2097152", True, None):
+            with self.subTest(size=size):
+                self.write_archive(manifest=dict(self.descriptor, max_body_chars=size))
+                entry = dict(self.entry, max_body_chars=size,
+                             sha256=hashlib.sha256(self.archive.read_bytes()).hexdigest())
+                self.index.write_text(json.dumps(entry))
+                with self.assertRaisesRegex(ValueError, "max_body_chars"):
+                    prepare([self.index], self.output, live=self.live)
+                self.assertFalse(self.output.exists())
+                with self.assertRaisesRegex(ValueError, "max_body_chars"):
+                    validate_catalog({"schema_version": 1, "plugins": [entry]})
+
     def test_path_traversal_is_rejected_even_with_matching_hash(self):
         self.write_archive(unsafe=True)
         self.index.write_text(json.dumps({**self.entry, "sha256": hashlib.sha256(self.archive.read_bytes()).hexdigest()}))
